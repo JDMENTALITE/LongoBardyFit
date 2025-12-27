@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longobardy Fit | Chamoy y Tajín</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'chamoy-red': '#D9381E',
+                        'mango-yellow': '#FFB300',
+                        'lime-green': '#8BC34A',
+                        'tajin-dark': '#8B0000',
+                    },
+                    fontFamily: {
+                        'heading': ['Fredoka', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones Personalizadas */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse-custom {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(217, 56, 30, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 56, 30, 0); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .btn-pulse {
+            animation: pulse-custom 2s infinite;
+        }
+
+        /* Clases para efectos de scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fondo con patrón sutil */
+        .bg-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#FFB300 0.5px, transparent 0.5px), radial-gradient(#FFB300 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800 bg-gray-50 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-md transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading font-bold text-chamoy-red flex items-center gap-2">
+                <i class="fa-solid fa-pepper-hot text-mango-yellow"></i>
+                LongoBardy<span class="text-tajin-dark">Fit</span>
+            </a>
+            
+            <div class="hidden md:flex gap-6 font-semibold text-gray-700">
+                <a href="#inicio" class="hover:text-chamoy-red transition">Inicio</a>
+                <a href="#menu" class="hover:text-chamoy-red transition">Menú</a>
+                <a href="#ubicacion" class="hover:text-chamoy-red transition">Ubicación</a>
+            </div>
+
+            <a href="https://wa.me/51999999999?text=Hola,%20vi%20su%20página%20y%20quiero%20pedir%20fruta%20con%20chamoy!" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-full font-bold transition shadow-lg flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Pedir
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 opacity-10">
+            <i class="fa-solid fa-lemon text-9xl absolute top-10 right-10 text-lime-green animate-float"></i>
+            <i class="fa-solid fa-pepper-hot text-8xl absolute bottom-20 left-10 text-chamoy-red" style="animation-delay: 1s;"></i>
+        </div>
+
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+            <div class="md:w-1/2 text-center md:text-left z-10">
+                <div class="inline-block bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-bold mb-4 shadow-sm border border-orange-200">
+                    📍 ¡Ahora en Barranca!
+                </div>
+                <h1 class="text-4xl md:text-6xl font-heading font-bold leading-tight mb-4 text-gray-900">
+                    La Fusión Perfecta de <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-chamoy-red to-orange-500">Dulce, Ácido y Picante</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    Disfruta de las frutas más frescas de estación bañadas en nuestra salsa secreta de chamoy, tajín y mucho limón. ¡Un antojito mexicano en el corazón de Perú!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="https://wa.me/51999999999?text=Hola,%20quiero%20saber%20dónde%20están%20hoy!" target="_blank" class="btn-pulse bg-chamoy-red text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-red-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i> ¡Pide tu Vaso!
+                    </a>
+                    <a href="#menu" class="bg-white text-gray-800 border-2 border-gray-200 px-8 py-4 rounded-full font-bold text-lg hover:border-chamoy-red hover:text-chamoy-red transition flex items-center justify-center">
+                        Ver Variedades
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 relative w-full flex justify-center">
+                <!-- Imagen del usuario con marco creativo -->
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-mango-yellow rounded-full blur-2xl opacity-30 animate-pulse"></div>
+                    <img src="https://scontent.flim12-1.fna.fbcdn.net/v/t39.30808-6/563604026_122274522242034063_6331572809070482134_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=vifTBCdWlQgQ7kNvwGLZeX7&_nc_oc=Adks4vAYO5ppKMqVK2YB0oEpAB_DKsQYBLQeAUgG1VB6A6jP0kdNNT9uSKzZWDVcolk&_nc_zt=23&_nc_ht=scontent.flim12-1.fna&_nc_gid=qBrZv1LX6Q9Yi7ntE1qSeA&oh=00_AfkuUBd0xhrI_GE3oqQyG9EEElaZkJKqwf25CWwVv0xPjQ&oe=6955FAF1" alt="Vaso de fruta con chamoy" class="relative w-full h-full object-cover rounded-3xl shadow-2xl rotate-3 hover:rotate-0 transition duration-500 border-4 border-white animate-float z-10">
+                    
+                    <!-- Floating badges -->
+                    <div class="absolute -top-4 -right-4 bg-lime-green text-white w-20 h-20 rounded-full flex items-center justify-center font-heading font-bold text-center shadow-lg z-20 rotate-12">
+                        100%<br>Fresco
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Why Us Section -->
+    <section class="py-16 bg-white reveal">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12 text-gray-800">
+                ¿Por qué somos <span class="text-chamoy-red border-b-4 border-mango-yellow">los favoritos</span>?
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-orange-50 p-6 rounded-2xl text-center hover:shadow-lg transition transform hover:-translate-y-2 border border-orange-100">
+                    <div class="w-16 h-16 bg-orange-200 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🥭
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-heading">Fruta Selecta</h3>
+                    <p class="text-gray-600">Seleccionamos cada mango, piña y sandía en el mercado de Barranca cada mañana. Frescura garantizada.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-red-50 p-6 rounded-2xl text-center hover:shadow-lg transition transform hover:-translate-y-2 border border-red-100">
+                    <div class="w-16 h-16 bg-red-200 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🔥
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-heading">Salsas Auténticas</h3>
+                    <p class="text-gray-600">Importamos Tajín original y preparamos nuestro Chamoy casero con el punto exacto de picante y dulce.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-green-50 p-6 rounded-2xl text-center hover:shadow-lg transition transform hover:-translate-y-2 border border-green-100">
+                    <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🛒
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 font-heading">Carrito Móvil</h3>
+                    <p class="text-gray-600">¡Nos movemos contigo! Estamos en los puntos más concurridos de Barranca para calmar tu antojo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-pattern reveal">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12 bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="md:w-1/2 h-64 md:h-auto relative">
+                     <img src="https://scontent.flim12-1.fna.fbcdn.net/v/t39.30808-6/561393461_122274522722034063_3327506500360701615_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3KpgjZ28D54Q7kNvwEPsITJ&_nc_oc=AdnwoA9Gu8NpoKZurYYvdniXx76PWThqIdHP5-cMJvgHeDPPicEQ-vsNgv4LUpJgb3k&_nc_zt=23&_nc_ht=scontent.flim12-1.fna&_nc_gid=sqH09YgNkeZ_05MbiVOndw&oh=00_AfnMkWAWiBA-3ckQ_96NqALpaeUMePUqmTo9fsnJiohoHg&oe=6956072D" alt="Preparación de fruta" class="w-full h-full object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 md:hidden">
+                        <h3 class="text-white text-2xl font-bold font-heading">¡Arma tu Vaso!</h3>
+                     </div>
+                </div>
+                <div class="md:w-1/2 p-8 md:p-12">
+                    <h2 class="text-3xl font-heading font-bold mb-6 text-tajin-dark">¡Arma tu vaso como quieras!</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-mango-yellow text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Elige tu base</h4>
+                                <p class="text-gray-600 text-sm">Mango, Sandía, Piña, Pepino, Jícama o Mixto.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-chamoy-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg">El Baño de Sabor</h4>
+                                <p class="text-gray-600 text-sm">Chamoy clásico, Chamoy de mango, Jugo de limón recién exprimido.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-tajin-dark text-white w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg">El Toque Final (Toppings)</h4>
+                                <p class="text-gray-600 text-sm">Polvo Tajín, Gomitas enchiladas, Banderilla de tamarindo, Cacahuates.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
+                        <div>
+                            <span class="block text-gray-500 text-sm">Precio desde</span>
+                            <span class="text-3xl font-bold text-chamoy-red font-heading">S/ 10.00</span>
+                        </div>
+                        <a href="https://wa.me/51999999999?text=Hola,%20quiero%20ver%20la%20carta%20completa" target="_blank" class="bg-gray-900 text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition font-bold">
+                            Ver Carta Completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location / CTA Section -->
+    <section id="ubicacion" class="py-16 bg-gradient-to-br from-chamoy-red to-red-600 text-white reveal">
+        <div class="container mx-auto px-4 text-center">
+            <i class="fa-solid fa-map-location-dot text-6xl mb-6 text-mango-yellow animate-bounce"></i>
+            <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">¿Dónde está el carrito hoy?</h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto opacity-90">
+                Recorremos las mejores zonas de Barranca. Escríbenos al WhatsApp para enviarte nuestra ubicación en tiempo real.
+            </p>
+            
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl max-w-md mx-auto mb-8 border border-white/20">
+                <p class="font-bold mb-2"><i class="fa-solid fa-clock mr-2"></i> Horario de Atención:</p>
+                <p>Martes a Domingo: 3:00 PM - 9:00 PM</p>
+            </div>
+
+            <a href="https://wa.me/51999999999?text=Hola,%20me%20puedes%20enviar%20tu%20ubicación%20actual?" target="_blank" class="inline-block bg-green-500 text-white text-xl font-bold px-10 py-5 rounded-full shadow-2xl hover:bg-green-400 hover:scale-105 transition transform duration-300">
+                <i class="fa-brands fa-whatsapp mr-2"></i> Pedir Ubicación en Vivo
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-10">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h3 class="text-2xl font-heading font-bold text-white mb-2">LongoBardy Fit.</h3>
+                <p class="text-sm">El mejor postre mexicano en Barranca, Perú.</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-chamoy-red hover:text-white transition">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-chamoy-red hover:text-white transition">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-chamoy-red hover:text-white transition">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-600 border-t border-gray-800 pt-4">
+            &copy; 2025 LongoBardy Fit Barranca. Todos los derechos reservados.
+        </div>
+      <div class="text-center mt-8 text-xs text-gray-600 border-t border-gray-800 pt-4">
+            &copy; Pagina diseñado por CodeDrak
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp (Visible siempre en móviles) -->
+    <a href="https://wa.me/51999999999?text=Hola,%20quiero%20hacer%20un%20pedido" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-green-600 transition btn-pulse md:hidden">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript para interactividad -->
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // Navbar blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white', 'bg-white/95');
+            }
+        });
+    </script>
+</body>
+</html>
+
